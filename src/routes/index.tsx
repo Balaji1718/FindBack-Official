@@ -195,10 +195,7 @@ function Navbar() {
           }`}
           aria-label="Primary"
         >
-          <a
-            href="#top"
-            className="transition-opacity hover:opacity-90 text-foreground"
-          >
+          <a href="#top" className="transition-opacity hover:opacity-90 text-foreground">
             <LogoPlaceholder size="md" />
           </a>
           <ul className="hidden items-center gap-1 md:flex">
@@ -246,12 +243,7 @@ function Navbar() {
             </Button>
             <Sheet>
               <SheetTrigger asChild>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  aria-label="Open menu"
-                >
+                <Button type="button" variant="ghost" size="icon" aria-label="Open menu">
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
@@ -925,7 +917,7 @@ function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
   const mv = useMotionValue(0);
   const spring = useSpring(mv, { damping: 24, stiffness: 80 });
   const rounded = useTransform(spring, (v) => Math.floor(v).toLocaleString());
-  
+
   useEffect(() => {
     if (inView) {
       mv.set(to);
@@ -1316,7 +1308,9 @@ function Contact({ config }: { config: LandingPageConfig | null }) {
         />
         <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_1.2fr]">
           <div className="space-y-5">
-            {supportEmail && <ContactCard icon={User2} title="Support Email" value={supportEmail} />}
+            {supportEmail && (
+              <ContactCard icon={User2} title="Support Email" value={supportEmail} />
+            )}
             {institutionEmail && (
               <ContactCard
                 icon={Building2}
@@ -1328,7 +1322,8 @@ function Contact({ config }: { config: LandingPageConfig | null }) {
               <div className="rounded-2xl border border-border/60 bg-card p-6 shadow-card">
                 <h3 className="font-semibold text-base">Contact FindBack</h3>
                 <p className="text-sm text-muted-foreground mt-2">
-                  Please use the form to get in touch with our team. We will review your request and get back to you within one business day.
+                  Please use the form to get in touch with our team. We will review your request and
+                  get back to you within one business day.
                 </p>
               </div>
             )}
